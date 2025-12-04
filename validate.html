@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DoDooby Validation 💗</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(#ffd6ea, #fff);
+  font-family: Arial, sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+}
+
+.box{
+  background:white;
+  width:90%;
+  max-width:480px;
+  padding:25px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,.15);
+}
+
+.panda{
+  font-size:70px;
+}
+
+h2{
+  color:#ff4fa0;
+  margin-bottom:5px;
+}
+
+p{
+  color:#888;
+  margin-bottom:25px;
+}
+
+.question{
+  text-align:left;
+  margin-bottom:20px;
+  padding:12px;
+  background:#fff5fa;
+  border-radius:15px;
+}
+
+.question b{
+  color:#ff4fa0;
+}
+
+label{
+  display:block;
+  margin:6px 0;
+  cursor:pointer;
+}
+
+button{
+  margin-top:10px;
+  background:#ff4fa0;
+  color:white;
+  border:none;
+  padding:14px 30px;
+  font-size:16px;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff2f90;
+}
+
+#result{
+  margin-top:15px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <div class="panda">🐼</div>
+
+  <h2>Welcome to DoDooby</h2>
+  <p>Girls only space 💗  
+     Answer these cute questions to enter</p>
+
+  <!-- Question 1 -->
+  <div class="question">
+    <b>1. Which one is a makeup product?</b>
+    <label><input type="radio" name="q1"> Spoon</label>
+    <label><input type="radio" name="q1"> Hammer</label>
+    <label><input type="radio" name="q1" id="q1c"> Lipstick</label>
+  </div>
+
+  <!-- Question 2 -->
+  <div class="question">
+    <b>2. What is used for styling hair?</b>
+    <label><input type="radio" name="q2"> Fork</label>
+    <label><input type="radio" name="q2" id="q2c"> Hair Brush</label>
+    <label><input type="radio" name="q2"> Knife</label>
+  </div>
+
+  <!-- Question 3 -->
+  <div class="question">
+    <b>3. A common self-care product is…</b>
+    <label><input type="radio" name="q3" id="q3c"> Body Lotion</label>
+    <label><input type="radio" name="q3"> Motor Oil</label>
+  </div>
+
+  <!-- Question 4 -->
+  <div class="question">
+    <b>4. Which color is popular for nails?</b>
+    <label><input type="radio" name="q4"> Brown</label>
+    <label><input type="radio" name="q4" id="q4c"> Pink</label>
+    <label><input type="radio" name="q4"> Grey</label>
+  </div>
+
+  <button onclick="checkGirl()">Enter DoDooby 💗</button>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+function checkGirl(){
+
+  let score = 0;
+
+  if(document.getElementById("q1c").checked) score++;
+  if(document.getElementById("q2c").checked) score++;
+  if(document.getElementById("q3c").checked) score++;
+  if(document.getElementById("q4c").checked) score++;
+
+  let result = document.getElementById("result");
+
+  if(score >= 3){
+    result.style.color = "green";
+    result.innerHTML = "Welcome beautiful 💗 Loading...";
+
+    sessionStorage.setItem("allowed", "yes");
+
+    setTimeout(function(){
+      window.location.href = "index.html";
+    },1200);
+
+  }else{
+    result.style.color = "#ff4fa0";
+    result.innerHTML = "Oops… this place is for girls only 🐼💗";
+  }
+
+}
+</script>
+
+</body>
+</html>

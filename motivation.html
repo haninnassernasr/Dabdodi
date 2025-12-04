@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DoDooby Motivation 💗</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(#ffe6f2 , #fff);
+  font-family:Arial, sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100vh;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  width:90%;
+  max-width:500px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.panda{
+  font-size:70px;
+  margin-bottom:10px;
+}
+
+h2{
+  color:#ff4fa0;
+}
+
+#message{
+  font-size:20px;
+  margin:25px 0;
+  min-height:80px;
+}
+
+button{
+  background:#ff4fa0;
+  color:white;
+  border:none;
+  padding:12px 25px;
+  border-radius:25px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#ff2f90;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="panda">🐼</div>
+  <h2>Your Daily Motivation 💗</h2>
+
+  <div id="message"></div>
+
+  <button onclick="newMessage()">New Message 💌</button>
+
+</div>
+
+<script>
+const messages = [
+  "You are stronger than you think 💪",
+  "أنتِ كفاية وزيادة 💗",
+  "Believe in yourself even on bad days",
+  "خلي ابتسامتك دايمًا سلاحك ✨",
+  "Small steps every day make big progress",
+  "أنتِ جميلة بطريقتك الخاصة 🌸",
+  "Your dreams are valid 💫",
+  "متستسلميش، لسه الطريق حلو",
+  "You are magic, never forget that",
+  "القويّة مش اللي ما بتقعش، القوية اللي بتقوم 💪",
+
+  "You deserve happiness 💖",
+  "خدي نفس عميق… كله هيبقى تمام",
+  "Trust your journey",
+  "كل يوم جديد فرصة جديدة",
+  "Your heart is powerful 💓",
+  "السلام يبدأ من داخلك",
+  "You glow differently when you believe",
+  "كوني أول مشجّعة لنفسك",
+  "Your future self will thank you",
+  "كل تعبك مش هيضيع",
+
+  "You are doing great 🌷",
+  "انتي مش لوحدك أبداً",
+  "There is light inside you",
+  "انتي تستاهلي كل خير",
+  "Be gentle with yourself",
+  "الراحة مش ضعف",
+  "Your mind is beautiful",
+  "انتي نسخة واحدة في الدنيا",
+  "You’re on the right path",
+  "فخورة بيكي بجد",
+
+  "Shine in your own way ✨",
+  "كل حلم كبير بدأ بخطوة صغيرة",
+  "You are unstoppable",
+  "انتي بطلة قصتك",
+  "Nothing can dim your light",
+  "قوتك في قلبك",
+  "You are more than enough",
+  "الكمال في العيوب",
+  "Keep going, queen 👑",
+  "انتي نور",
+
+  "Progress, not perfection",
+  "النهاردة يومك",
+  "You make the world softer",
+  "كل مرة تحاولي = نجاح",
+  "Your soul is beautiful",
+  "انتي القمر",
+  "Fearless & Fabulous",
+  "كل تفكير إيجابي بيغير حاجه",
+  "You matter so much",
+  "انتي هتوصلِي",
+
+  "Be proud of yourself",
+  "كل حاجة هتتظبط",
+  "You are brave",
+  "خليكي قوية مهما حصل",
+  "Your vibe is special",
+  "انتي كيوت وقوية",
+  "Dream big always",
+  "انتي inspiration",
+  "Be your own hero",
+  "انتي سبب الفرح",
+
+  "Magic is in you",
+  "كل دقيقة بداية جديدة",
+  "You are worthy of love",
+  "انتي جميلة من غير شروط",
+  "Never stop believing",
+  "العالم محتاج ضيّك",
+  "You are rare",
+  "انتي أمل",
+  "Strong heart, soft soul",
+  "انتي أسطورة",
+
+  "You can do hard things",
+  "مفيش حاجة صعبة عليكي",
+  "You are blooming 🌸",
+  "كل يوم أفضل من قبله",
+  "You are sunshine",
+  "انتي وردة",
+  "Powerful + Pretty",
+  "انتي الطاقة الحلوة",
+  "You inspire others",
+  "انتي قدوة",
+
+  "Always choose yourself",
+  "انتي الأول دايمًا",
+  "You sparkle",
+  "انتي اللي هتنجحي",
+  "You are endless",
+  "مفيش نسخة زيك",
+  "Stay soft, stay strong",
+  "انتي الحياة",
+  "Your story matters",
+  "انتي أهم حاجة"
+];
+
+function newMessage(){
+  const random = Math.floor(Math.random() * messages.length);
+  document.getElementById("message").innerHTML = messages[random];
+}
+
+// رسالة تلقائي أول ما تفتح
+newMessage();
+
+// كل 30 ثانية تتغير لوحدها
+setInterval(newMessage , 30000);
+
+</script>
+
+</body>
+</html>

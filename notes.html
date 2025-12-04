@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My Notes 💗</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="notes-page">
+
+  <div class="notes-container">
+
+    <h1>My Cute Notes 🐼💗</h1>
+
+    <textarea class="big-notes" placeholder="اكتبي كل ملاحظاتك هنا...✏💌"></textarea>
+
+    <div class="notes-buttons">
+      <button onclick="saveNotes()">Save</button>
+      <button onclick="clearNotes()">Clear</button>
+      <a href="index.html" class="back-btn">Back to Home</a>
+    </div>
+
+  </div>
+
+  <script>
+    // حفظ الملاحظات في المتصفح
+    function saveNotes() {
+      const text = document.querySelector(".big-notes").value;
+      localStorage.setItem("myNotes", text);
+      alert("Saved 💗");
+    }
+
+    // مسح الملاحظات
+    function clearNotes() {
+      document.querySelector(".big-notes").value = "";
+      localStorage.removeItem("myNotes");
+    }
+
+    // تحميل الملاحظات تلقائي
+    window.onload = function() {
+      const saved = localStorage.getItem("myNotes");
+      if (saved) {
+        document.querySelector(".big-notes").value = saved;
+      }
+    }
+  </script>
+
+</body>
+</html>

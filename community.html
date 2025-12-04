@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dabdoby Community</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #ffe6f0;
+    }
+
+    .header {
+      background: #ff69b4;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .container {
+      padding: 15px;
+    }
+
+    .new-post {
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 80px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      outline: none;
+      resize: none;
+    }
+
+    button {
+      background: #ff69b4;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      margin-top: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .post {
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      margin-bottom: 15px;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    .like {
+      margin-right: 10px;
+      cursor: pointer;
+      color: #ff69b4;
+    }
+
+    .comment-box {
+      margin-top: 10px;
+    }
+
+    .comment-box input {
+      width: 75%;
+      padding: 8px;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+    }
+
+    .comment {
+      background: #fff0f6;
+      padding: 8px;
+      border-radius: 12px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .back {
+      text-align: center;
+      margin: 20px;
+    }
+
+    .back a {
+      color: #ff1493;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="header">Dabdoby Community 💬</div>
+
+<div class="container">
+
+  <!-- إنشاء بوست -->
+  <div class="new-post">
+    <h3>Write something cute 💗</h3>
+    <textarea id="postText" placeholder="What’s on your mind?"></textarea>
+    <button onclick="addPost()">Post</button>
+  </div>
+
+  <!-- البوستات -->
+  <div id="postsArea"></div>
+
+</div>
+
+<div class="back">
+  <a href="index.html">← Back to Home</a>
+</div>
+
+
+<script>
+  let postsArea = document.getElementById("postsArea");
+
+  window.onload = function() {
+    let savedPosts = JSON.parse(localStorage.getItem("dabdobyPosts")) || [];
+    savedPosts.forEach(post => createPost(post.text, post.likes, post.comments));
+  };
+
+
+  function addPost() {
+    let text = document.getElementById("postText").value;
+
+    if (text.trim() === "") {
+      alert("Write something first 💗");
+      return;
+    }
+
+    createPost(text, 0, []);
+
+    savePost(text, 0, []);
+
+    document.getElementById("postText").value = "";
+  }
+
+
+  function createPost(text, likes = 0, comments = []) {
+
+    let postDiv = document.createElement("div");
+    postDiv.className = "post";
+
+    let content = document.createElement("p");
+    content.innerText = text;
+
+    let actions = document.createElement("div");
+    actions.className = "actions";
+
+    let likeBtn = document.createElement("span");
+    likeBtn.className = "like";
+    likeBtn.innerHTML = "🤍 Like (" + likes + ")";
+
+    likeBtn.onclick = function() {
+      likes++;
+      likeBtn.innerHTML = "🤍 Like (" + likes + ")";
+      updateStorage();
+    };
+
+    actions.appendChild(likeBtn);
+
+    let commentBox = document.createElement("div");
+    commentBox.className = "comment-box";
+
+    let input = document.createElement("input");
+    input.placeholder = "Write a comment...";
+
+    let commentBtn = document.createElement("button");
+    commentBtn.innerText = "Send";
+
+    commentBtn.onclick = function() {
+      if (input.value.trim() !== "") {
+        let c = document.createElement("div");
+        c.className = "comment";
+        c.innerText = input.value;
+        postDiv.appendChild(c);
+        comments.push(input.value);
+        input.value = "";
+        updateStorage();
+      }
+    };
+
+    commentBox.appendChild(input);
+    commentBox.appendChild(commentBtn);
+
+    postDiv.appendChild(content);
+    postDiv.appendChild(actions);
+    postDiv.appendChild(commentBox);
+
+    comments.forEach(function(com) {
+      let savedCom = document.createElement("div");
+      savedCom.className = "comment";
+      savedCom.innerText = com;
+      postDiv.appendChild(savedCom);
+    });
+
+    postsArea.prepend(postDiv);
+  }
+
+
+  function savePost(text, likes, comments) {
+    let saved = JSON.parse(localStorage.getItem("dabdobyPosts")) || [];
+    saved.push({ text, likes, comments });
+    localStorage.setItem("dabdobyPosts", JSON.stringify(saved));
+  }
+
+  function updateStorage() {
+    let allPosts = [];
+    let all = document.querySelectorAll(".post");
+
+    all.forEach(post => {
+      let text = post.querySelector("p").innerText;
+      let likeText = post.querySelector(".like").innerText;
+      let likes = parseInt(likeText.match(/\d+/)[0]);
+
+      let comments = [];
+      let commentEls = post.querySelectorAll(".comment");
+      commentEls.forEach(c => comments.push(c.innerText));
+
+      allPosts.push({ text, likes, comments });
+    });
+
+    localStorage.setItem("dabdobyPosts", JSON.stringify(allPosts));
+  }
+</script>
+
+</body>
+</html>
